@@ -57,11 +57,20 @@
     <groovy.version>2.5.23</groovy.version>
     <dependency.spock.version>1.3-groovy-2.4</dependency.spock.version>
     <picocli.version>4.7.7</picocli.version>
+    <!-- CVE-2026-102554 is fixed in Guava 33.7.2. libraries-bom 26.79.0 still pins 33.5.0-jre. -->
+    <guava.version>33.7.2-jre</guava.version>
     <junit-platform.version>1.14.3</junit-platform.version>
   </properties>
 
   <dependencyManagement>
     <dependencies>
+      <!-- Declared before the libraries-bom import so this version wins.
+           Maven uses the first dependencyManagement entry for a given artifact. -->
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>${guava.version}</version>
+      </dependency>
       <dependency>
         <groupId>com.google.cloud</groupId>
         <artifactId>libraries-bom</artifactId>
@@ -85,6 +94,13 @@
       <groupId>com.google.cloud</groupId>
       <artifactId>google-cloud-spanner-jdbc</artifactId>
       <version>2.37.0</version>
+    </dependency>
+    <!-- Direct dependency so downstream Maven mediation selects the patched Guava
+         (nearest-wins) instead of the 33.5.0-jre version brought in by Spanner. -->
+    <dependency>
+      <groupId>com.google.guava</groupId>
+      <artifactId>guava</artifactId>
+      <version>${guava.version}</version>
     </dependency>
 
     <!-- Liquibase test dependencies -->

@@ -66,12 +66,14 @@ serviceLoader {
 
 dependencies {
     constraints {
-        implementation("com.google.guava:guava") {
+        // CVE-2026-102554: Guava <= 33.7.1 eagerly allocates during
+        // CompactHashMap / CompactHashSet / MapMakerInternalMap deserialization.
+        implementation("com.google.guava:guava:33.7.2-jre") {
             attributes {
                 attribute(Attribute.of("org.gradle.jvm.environment", String.class), "standard-jvm")
             }
         }
-        testImplementation("com.google.guava:guava") {
+        testImplementation("com.google.guava:guava:33.7.2-jre") {
             attributes {
                 attribute(Attribute.of("org.gradle.jvm.environment", String.class), "standard-jvm")
             }
