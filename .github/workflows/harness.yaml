@@ -5,7 +5,7 @@ jobs:
   ubuntu:
     services:
       emulator:
-        image: gcr.io/cloud-spanner-emulator/emulator:latest
+        image: gcr.io/cloud-spanner-emulator/emulator@sha256:5f71fecd6330211789b75065ade9587d67b3a6b4678e7e5408e42c22f778c63e
         ports:
           - 9010:9010
           - 9020:9020
