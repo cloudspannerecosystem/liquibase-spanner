@@ -1,6 +1,8 @@
 on:
   pull_request:
 name: gradle harness test
+permissions:
+  contents: read
 jobs:
   ubuntu:
     services:

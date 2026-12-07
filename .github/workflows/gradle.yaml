@@ -1,6 +1,8 @@
 on:
   pull_request:
 name: gradle build
+permissions:
+  contents: read
 jobs:
   ubuntu:
     runs-on: ubuntu-latest
