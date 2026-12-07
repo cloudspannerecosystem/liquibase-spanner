@@ -20,6 +20,11 @@ jobs:
         with:
           distribution: zulu
           java-version: ${{matrix.java}}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: 8
+          set-default: false
       - run: java -version
       - run: ./gradlew clean liquibaseHarnessTest
       - run: ./gradlew clean build
